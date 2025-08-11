@@ -42,6 +42,11 @@ const Create = () => {
   const generateUploadUrl = useMutation(api.posts.generateUploadUrl);
   const createPost = useMutation(api.posts.createPost);
 
+  const reset = () => {
+    setSelectedImage(null);
+    setCaption("");
+  };
+
   const handleShare = async () => {
     if (!selectedImage) return;
 
@@ -59,6 +64,8 @@ const Create = () => {
 
       const { storageId } = JSON.parse(uploadResult.body);
       await createPost({ storageId, caption });
+
+      reset();
 
       router.push("/(tabs)");
     } catch (error) {
@@ -101,8 +108,7 @@ const Create = () => {
         <View style={styles.header}>
           <TouchableOpacity
             onPress={() => {
-              setSelectedImage(null);
-              setCaption("");
+              reset();
             }}
             disabled={isSharing}
           >
