@@ -21,7 +21,7 @@ export const addComment = mutation({
     // Increment comment count by 1
     await ctx.db.patch(args.postId, { comments: post.comments + 1 });
 
-    // create a notification if it's not my post
+    // Create a notification if it's not my post
     if (post.userId !== currentUser._id) {
       await ctx.db.insert("notifications", {
         receiverId: post.userId,

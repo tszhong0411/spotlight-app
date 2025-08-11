@@ -18,7 +18,7 @@ export const createPost = mutation({
     const imageUrl = await ctx.storage.getUrl(args.storageId);
     if (!imageUrl) throw new Error("Image not found");
 
-    // create a post
+    // Create a post
     const postId = await ctx.db.insert("posts", {
       userId: currentUser._id,
       imageUrl,
@@ -28,7 +28,7 @@ export const createPost = mutation({
       comments: 0,
     });
 
-    // increment user's post count by 1
+    // Increment user's post count by 1
     await ctx.db.patch(currentUser._id, {
       posts: currentUser.posts + 1,
     });
@@ -41,7 +41,7 @@ export const getFeedPosts = query({
   handler: async (ctx) => {
     const currentUser = await getAuthenticatedUser(ctx);
 
-    // get all posts
+    // Get all posts
     const posts = await ctx.db.query("posts").order("desc").collect();
 
     if (posts.length === 0) return [];
@@ -110,7 +110,7 @@ export const toggleLike = mutation({
       });
       await ctx.db.patch(args.postId, { likes: post.likes + 1 });
 
-      // create a notification if it's not my post
+      // Create a notification if it's not my post
       if (currentUser._id !== post.userId) {
         await ctx.db.insert("notifications", {
           receiverId: post.userId,
