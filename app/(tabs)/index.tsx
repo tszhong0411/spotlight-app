@@ -1,20 +1,13 @@
 import Loader from "@/components/loader";
 import Post from "@/components/post";
-import Story from "@/components/story";
-import { STORIES } from "@/constants/mock-data";
+import Stories from "@/components/stories";
 import { COLORS } from "@/constants/theme";
 import { api } from "@/convex/_generated/api";
 import { styles } from "@/styles/feed.styles";
 import { useAuth } from "@clerk/clerk-expo";
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "convex/react";
-import {
-  FlatList,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { FlatList, Text, TouchableOpacity, View } from "react-native";
 
 export default function Index() {
   const { signOut } = useAuth();
@@ -44,18 +37,6 @@ export default function Index() {
     </View>
   );
 }
-
-const Stories = () => (
-  <ScrollView
-    horizontal
-    showsHorizontalScrollIndicator={false}
-    style={styles.storiesContainer}
-  >
-    {STORIES.map((story) => (
-      <Story key={story.id} story={story} />
-    ))}
-  </ScrollView>
-);
 
 const NoPostsFound = () => (
   <View
