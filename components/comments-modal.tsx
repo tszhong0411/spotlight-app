@@ -22,11 +22,10 @@ interface CommentsModalProps {
   postId: Id<"posts">;
   visible: boolean;
   onClose: () => void;
-  onCommentAdded: () => void;
 }
 
 const CommentsModal = (props: CommentsModalProps) => {
-  const { postId, visible, onClose, onCommentAdded } = props;
+  const { postId, visible, onClose } = props;
   const [newComment, setNewComment] = useState("");
   const comments = useQuery(api.comments.getCommenets, { postId });
   const addComment = useMutation(api.comments.addComment);
@@ -37,7 +36,6 @@ const CommentsModal = (props: CommentsModalProps) => {
     try {
       await addComment({ postId, content: newComment });
       setNewComment("");
-      onCommentAdded();
     } catch (error) {
       console.error("Error adding comment", error);
     }
