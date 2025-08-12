@@ -182,3 +182,18 @@ export const deletePost = mutation({
     });
   },
 });
+
+export const getPostByUser = query({
+  args: { userId: v.optional(v.id("users")) },
+  handler: async (ctx, args) => {
+    const currentUser = await getAuthenticatedUser(ctx);
+    const userId = args.userId || currentUser._id;
+
+    const posts = await ctx.db
+      .query("posts")
+      .withIndex("by_user", (q) => q.eq("userId", userId))
+      .collect();
+
+    return posts;
+  },
+});
