@@ -36,7 +36,7 @@ const Profile = () => {
   });
 
   const [selectedPost, setSelectedPost] = useState<Doc<"posts"> | null>(null);
-  const posts = useQuery(api.posts.getFeedPosts);
+  const posts = useQuery(api.posts.getPostByUser, {});
 
   const updateProfile = useMutation(api.users.updateProfile);
 
