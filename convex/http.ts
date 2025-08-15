@@ -21,7 +21,7 @@ http.route({
 
     if (!svix_id || !svix_signature || !svix_timestamp) {
       return new Response("Error: no svix headers", {
-        status: 4000,
+        status: 400,
       });
     }
 
